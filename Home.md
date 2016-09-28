@@ -1,8 +1,15 @@
-# Index
-[1.-Introduction-PACS-Crawler-Origins](https://github.com/drtjre/PACS_Scraper/wiki/1.-Introduction-PACS-Crawler-Origins)
+# Welcome
 
-[2.-PACS-SCRAPER-Presentation](https://github.com/drtjre/PACS_Scraper/wiki/2.-PACS-SCRAPER-Presentation)
+This is the home github of the jPacsCrawler Project.
 
-[3.-Code-Summary](https://github.com/drtjre/PACS_Scraper/wiki/3.-Code-Summary)
+## Compiling
+Sorry, no maven yet, but to compile code just use these commands from the directory with the .java files:
 
-[4.-Next-Tasks](https://github.com/drtjre/PACS_Scraper/wiki/4.-Next-Tasks)                                                                      
+```
+javac -cp ./ -d ./ DateUtil.java DcmHeader.java DcmHeaderList.java DcmHeaderListOperator.java DcmtkParser.java JavaSystemCaller.java Log.java ShowResults.java jPCQuery.java jPCdbc.java
+
+jar cvfe jPacsCrawler.jar jPacsCrawler.jPCQuery jPacsCrawler/*.class
+ 
+```
+
+                                                                   
