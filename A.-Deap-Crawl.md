@@ -2,7 +2,7 @@ Query for Image data>
 
 (note where clauses later in command line over-write earlier where clauses, so query is at IMAGE level not SERIES level.  This is useful for recycling an existing base string findscu to SERIES level by simply takking on an IMAGE where). 
 ```
-MC526512:out pacs$ findscu -v -S -k 0008,0052=SERIES  -aet YETI  -aec AE_ARCH2_4PR 10.5.66.74 104 -k AccessionNumber=24422373 -k InstanceNumber=1 -k SeriesNumber=4 -k SOPInstanceUID -k StudyInstanceUID -k SeriesInstanceUID -k 0008,0052=IMAGE
+MC526512:out pacs$ findscu -v -S -k 0008,0052=SERIES  -aet YETI  -aec AE_ARCH2 10.5.66.4 104 -k AccessionNumber=24422373 -k InstanceNumber=1 -k SeriesNumber=4 -k SOPInstanceUID -k StudyInstanceUID -k SeriesInstanceUID -k 0008,0052=IMAGE
 I: Requesting Association
 I: Association Accepted (Max Send PDV: 65524)
 I: ===================== OUTGOING DIMSE MESSAGE ====================
@@ -33,7 +33,7 @@ W: # Used TransferSyntax: Little Endian Explicit
 W: (0008,0018) UI [1.3.12.2.1107.5.1.4.83100.30000016010506493743800009966] #  56, 1 SOPInstanceUID
 W: (0008,0050) SH [24422373]                               #   8, 1 AccessionNumber
 W: (0008,0052) CS [IMAGE ]                                 #   6, 1 QueryRetrieveLevel
-W: (0008,0054) AE [AE_ARCH2_4PR]                           #  12, 1 RetrieveAETitle
+W: (0008,0054) AE [AE_ARCH2]                           #  12, 1 RetrieveAETitle
 W: (0008,0056) CS [ONLINE]                                 #   6, 1 InstanceAvailability
 W: (0020,000d) UI [1.2.840.113619.6.95.31.0.3.4.1.4285.13.24422373] #  48, 1 StudyInstanceUID
 W: (0020,000e) UI [1.3.12.2.1107.5.1.4.83100.30000016010506493743800009965] #  56, 1 SeriesInstanceUID
@@ -45,10 +45,10 @@ W:
 
 Working Movescu examples:
 ```
-movescu  -v  -S  -aet YETI  -aec AE_ARCH2_4PR 10.5.66.74 104 +P 11112   -k 0008,0052="IMAGE" --output-directory /tmp/m3  -k StudyInstanceUID=1.2.840.113619.6.95.31.0.3.4.1.4285.13.24422373 -k SeriesInstanceUID=1.3.12.2.1107.5.1.4.83100.30000016010506493743800009965 -k SOPInstanceUID=1.3.12.2.1107.5.1.4.83100.30000016010506493743800009966 /Applications/dcmtk/dcm.in
+movescu  -v  -S  -aet YETI  -aec AE_ARCH2 10.5.66.4 104 +P 11112   -k 0008,0052="IMAGE" --output-directory /tmp/m3  -k StudyInstanceUID=1.2.840.113619.6.95.31.0.3.4.1.4285.13.24422373 -k SeriesInstanceUID=1.3.12.2.1107.5.1.4.83100.30000016010506493743800009965 -k SOPInstanceUID=1.3.12.2.1107.5.1.4.83100.30000016010506493743800009966 /Applications/dcmtk/dcm.in
 
 
- movescu  -v  -S  -aet YETI  -aec AE_ARCH2_4PR 10.5.66.74 104 +P 11112   -k 0008,0052="IMAGE" --output-directory /tmp/m1  -k StudyInstanceUID="1.2.276.0.18.14.200.2.0.0.20100101.123802.96" -k SeriesInstanceUID="1.3.12.2.1107.5.1.4.49001.30000010010105242148400000475" -k SOPInstanceUID=1.3.12.2.1107.5.1.4.49001.30000010010105242148400000509 /Applications/dcmtk/dcm.in
+ movescu  -v  -S  -aet YETI  -aec AE_ARCH2 10.5.66.4 104 +P 11112   -k 0008,0052="IMAGE" --output-directory /tmp/m1  -k StudyInstanceUID="1.2.276.0.18.14.200.2.0.0.20100101.123802.96" -k SeriesInstanceUID="1.3.12.2.1107.5.1.4.49001.30000010010105242148400000475" -k SOPInstanceUID=1.3.12.2.1107.5.1.4.49001.30000010010105242148400000509 /Applications/dcmtk/dcm.in
 ```
 
 
