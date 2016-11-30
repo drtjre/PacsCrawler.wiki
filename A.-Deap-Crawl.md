@@ -2,7 +2,7 @@ Query for Image data>
 
 (note where clauses later in command line over-write earlier where clauses, so query is at IMAGE level not SERIES level.  This is useful for recycling an existing base string findscu to SERIES level by simply takking on an IMAGE where). 
 ```
-MC526512:out pacs$ findscu -v -S -k 0008,0052=SERIES  -aet YETI  -aec AE_ARCH2 10.5.66.4 104 -k AccessionNumber=24422373 -k InstanceNumber=1 -k SeriesNumber=4 -k SOPInstanceUID -k StudyInstanceUID -k SeriesInstanceUID -k 0008,0052=IMAGE
+MC5265:out pacs$ findscu -v -S -k 0008,0052=SERIES  -aet YETI  -aec AE_ARCH2 10.5.66.4 104 -k AccessionNumber=24422373 -k InstanceNumber=1 -k SeriesNumber=4 -k SOPInstanceUID -k StudyInstanceUID -k SeriesInstanceUID -k 0008,0052=IMAGE
 I: Requesting Association
 I: Association Accepted (Max Send PDV: 65524)
 I: ===================== OUTGOING DIMSE MESSAGE ====================
